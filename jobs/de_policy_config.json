@@ -1,0 +1,7 @@
+{
+  "min_doc_length": 20,
+  "max_doc_length": 20000,
+  "chunk_size": 220,
+  "chunk_overlap": 40,
+  "qdrant_retries": 2
+}

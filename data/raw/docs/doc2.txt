@@ -1,0 +1,3 @@
+Industrial RAG requires document versioning, lineage, and repeatable ingestion jobs.
+Hive tables help track structured metadata while object storage keeps raw files.
+A lightweight laptop setup can simulate this architecture using Docker containers.
