@@ -1,7 +1,5 @@
 # Lightweight Hadoop/Hive/PySpark RAG Lab
 
-Лёгкий стенд для ноутбука, где DE-часть уже production-like, а ML-часть можно развивать отдельно.
-
 ## Что внутри
 
 - `HDFS` (NameNode + DataNode): хранение parquet-слоёв (`bronze/silver`).
@@ -91,7 +89,3 @@ docker exec -it spark bash -lc "/opt/spark/bin/spark-sql -e \"SELECT source_path
 - `jobs/rag_text_processor.py` — ML/RAG модуль: chunking, векторизация, Qdrant upsert/delete.
 - `jobs/de_policy_config.json` — отдельный конфиг DE policy controls (DQ пороги, chunking, retries).
 - `data/raw/docs/*.txt` — входные документы.
-
-## Для ML-инженера
-
-Практическое руководство по доработке RAG-части: `docs/ML_ENGINEER_GUIDE.md`.
