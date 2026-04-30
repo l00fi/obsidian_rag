@@ -4,6 +4,8 @@ import os
 import urllib.error
 import urllib.request
 
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
 
 QDRANT_URL = os.getenv("QDRANT_URL", "http://qdrant:6333")
 QDRANT_COLLECTION = os.getenv("QDRANT_COLLECTION", "rag_chunks")
@@ -23,13 +25,12 @@ def chunk_text(text: str, chunk_size: int, overlap: int):
     if not text:
         return []
 
-    chunks = []
-    step = max(chunk_size - overlap, 1)
-    for start in range(0, len(text), step):
-        part = text[start : start + chunk_size]
-        if part:
-            chunks.append(part)
-    return chunks
+    splitter = RecursiveCharacterTextSplitter(
+        chank_size=chunk_size,
+        chunk_overlap=overlap,
+    )
+
+    return splitter.split_text(text)
 
 
 def ensure_collection():

@@ -1,0 +1,7 @@
+qdrant-client
+sentence-transformers
+langchain-text-splitters
+openai
+pandas
+rank-bm25
+langchain_text_splitters

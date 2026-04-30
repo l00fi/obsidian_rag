@@ -104,8 +104,57 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage
 
+  # --- RAG ---
+  
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  mlflow:
+    image: python:3.10-slim
+    container_name: mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    command: >
+      bash -c "pip install mlflow && 
+      mlflow server --host 0.0.0.0 --port 5000 
+      --backend-store-uri sqlite:////mlflow/mlflow.db 
+      --default-artifact-root /mlflow/artifacts"
+
+  app:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: app
+    volumes:
+      - .:/app
+    environment:
+      - QDRANT_URL=http://localhost:6333
+      - OLLAMA_URL=http://localhost:11434
+      - MLFLOW_TRACKING_URI=http://localhost:5000
+    depends_on:
+      - qdrant
+      - ollama
+      - mlflow
+    command: tail -f /dev/null
+
 volumes:
   namenode_data:
   datanode_data:
   minio_data:
   qdrant_data:
+  ollama_data:
+  mlflow_data:

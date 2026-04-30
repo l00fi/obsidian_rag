@@ -1,3 +1,0 @@
-Hadoop and Hive are foundational technologies for large scale batch analytics.
-Spark extends this with in-memory execution and a Python API called PySpark.
-For RAG pipelines, batch ETL prepares chunks and metadata before vector indexing.
